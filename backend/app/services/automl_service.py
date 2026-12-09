@@ -83,6 +83,7 @@ def criar_modelo(algoritmo: str, configuracao: dict):
         return LGBMRegressor(
             **parametros,
             num_leaves=int(configuracao["num_leaves"]),
+            subsample_freq=1,  # Ativa a subamostragem em novos treinos quando subsample < 1.
             verbosity=-1
         )
 
