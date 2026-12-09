@@ -1,0 +1,1642 @@
+{
+  "tipo": "REVISAO_BANCA_ARIMA_H7_DIAS_ABERTOS",
+  "piloto": false,
+  "lojas": 63,
+  "pares": 9682,
+  "origens": 183,
+  "arima": {
+    "quantidade": 9682,
+    "rmse": 1975.8693887871984,
+    "mae": 1483.7574810287813,
+    "r2": 0.6506915766024175,
+    "rmspe": 0.3235110793801094
+  },
+  "xgboost_original_mesmos_pares": {
+    "quantidade": 9682,
+    "rmse": 938.1865451873267,
+    "mae": 666.5195352096674,
+    "r2": 0.921246295226774,
+    "rmspe": 0.14474376931682495
+  },
+  "arima_original_63_lojas": {
+    "quantidade": 9682,
+    "rmse": 2576.3125279520823,
+    "mae": 1807.5181986725981,
+    "r2": 0.40613232950734035,
+    "rmspe": 0.3124391982478577
+  },
+  "ordens_frequencia": {
+    "(2, 1, 2)x(0, 0, 0, 0)": 12,
+    "(2, 0, 0)x(0, 0, 0, 0)": 11,
+    "(0, 1, 2)x(0, 0, 0, 0)": 11,
+    "(2, 0, 2)x(0, 0, 0, 0)": 9,
+    "(1, 0, 2)x(0, 0, 0, 0)": 7,
+    "(1, 1, 1)x(0, 0, 0, 0)": 4,
+    "(1, 0, 0)x(0, 0, 0, 0)": 3,
+    "(1, 1, 2)x(0, 0, 0, 0)": 2,
+    "(2, 1, 0)x(0, 0, 0, 0)": 1,
+    "(0, 1, 1)x(0, 0, 0, 0)": 1,
+    "(0, 1, 0)x(0, 0, 0, 0)": 1,
+    "(2, 1, 1)x(0, 0, 0, 0)": 1
+  },
+  "passos_distribuicao": {
+    "4": 174,
+    "5": 1259,
+    "6": 7378,
+    "7": 871
+  },
+  "ajustes": [
+    {
+      "loja_id": 13,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 10622.460558114584,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 465,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 3.6
+    },
+    {
+      "loja_id": 18,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13645.067902096147,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 6.2
+    },
+    {
+      "loja_id": 35,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        1,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14394.877178013374,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.9
+    },
+    {
+      "loja_id": 43,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13853.732606777477,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.6
+    },
+    {
+      "loja_id": 59,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13927.285489181508,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 4.0
+    },
+    {
+      "loja_id": 77,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13689.321941414333,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.3
+    },
+    {
+      "loja_id": 93,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13865.584732946128,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.2
+    },
+    {
+      "loja_id": 103,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 10381.990650922835,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 474,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 5.0
+    },
+    {
+      "loja_id": 108,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        1,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 10989.020716768413,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 466,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 3.9
+    },
+    {
+      "loja_id": 129,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 10966.328553350506,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 466,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 3.5
+    },
+    {
+      "loja_id": 148,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13519.864836238212,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 627,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 6.6
+    },
+    {
+      "loja_id": 271,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14929.602226144429,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 4.0
+    },
+    {
+      "loja_id": 279,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        1,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 11375.3074132102,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 467,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.0
+    },
+    {
+      "loja_id": 289,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13266.488285104893,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 5.8
+    },
+    {
+      "loja_id": 302,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 12712.552134746635,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 3.9
+    },
+    {
+      "loja_id": 338,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13680.463166289257,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.0
+    },
+    {
+      "loja_id": 339,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 12573.475679620591,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 598,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.5
+    },
+    {
+      "loja_id": 345,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 10454.692610534432,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 466,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.6
+    },
+    {
+      "loja_id": 381,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14263.28000035258,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 7.0
+    },
+    {
+      "loja_id": 397,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13409.164670421149,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.4
+    },
+    {
+      "loja_id": 403,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13741.18086018126,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.7
+    },
+    {
+      "loja_id": 494,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 16356.443560895434,
+      "origens_avaliadas": 183,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "7": 183
+      },
+      "tempo_segundos": 5.9
+    },
+    {
+      "loja_id": 502,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14031.459808210555,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 618,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 5.7
+    },
+    {
+      "loja_id": 509,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13789.540988981029,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.1
+    },
+    {
+      "loja_id": 512,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 12237.957064386004,
+      "origens_avaliadas": 183,
+      "dias_treino_inicial": 556,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "7": 183
+      },
+      "tempo_segundos": 7.3
+    },
+    {
+      "loja_id": 530,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14938.885241227059,
+      "origens_avaliadas": 177,
+      "dias_treino_inicial": 724,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "6": 38,
+        "7": 139
+      },
+      "tempo_segundos": 2.9
+    },
+    {
+      "loja_id": 543,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13108.610027891824,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.6
+    },
+    {
+      "loja_id": 561,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13696.64696140329,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.8
+    },
+    {
+      "loja_id": 603,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13334.815313129386,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 608,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.3
+    },
+    {
+      "loja_id": 612,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 10826.307595498225,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 467,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 3.5
+    },
+    {
+      "loja_id": 628,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13889.419588325312,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 627,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 4.2
+    },
+    {
+      "loja_id": 642,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 12111.886736422653,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.3
+    },
+    {
+      "loja_id": 649,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13411.546446551889,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 6.8
+    },
+    {
+      "loja_id": 666,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13638.201480504544,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 621,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 1.4
+    },
+    {
+      "loja_id": 672,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13527.239410146616,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 6.4
+    },
+    {
+      "loja_id": 675,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13521.492421440731,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 5.6
+    },
+    {
+      "loja_id": 692,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14031.791162446109,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.2
+    },
+    {
+      "loja_id": 693,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14366.576476789938,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 625,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 5.1
+    },
+    {
+      "loja_id": 703,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 12716.281957263043,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.7
+    },
+    {
+      "loja_id": 713,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14102.684473795427,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.0
+    },
+    {
+      "loja_id": 737,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13829.94844410137,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.8
+    },
+    {
+      "loja_id": 742,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13765.265330652568,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.8
+    },
+    {
+      "loja_id": 769,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 16112.301422935294,
+      "origens_avaliadas": 183,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "7": 183
+      },
+      "tempo_segundos": 8.6
+    },
+    {
+      "loja_id": 799,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13639.978952402533,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.2
+    },
+    {
+      "loja_id": 810,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 12935.20799557461,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.3
+    },
+    {
+      "loja_id": 817,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 15244.866175800284,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 627,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 6.9
+    },
+    {
+      "loja_id": 833,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13168.28864753457,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.6
+    },
+    {
+      "loja_id": 850,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        1,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13465.73262123639,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 616,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 5.0
+    },
+    {
+      "loja_id": 900,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 10310.77545856014,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 466,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 5.4
+    },
+    {
+      "loja_id": 918,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13581.166041318898,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 6.9
+    },
+    {
+      "loja_id": 928,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14074.102320066631,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 5.2
+    },
+    {
+      "loja_id": 941,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 10438.824145032928,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 466,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 3.8
+    },
+    {
+      "loja_id": 955,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 12937.254262890448,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.6
+    },
+    {
+      "loja_id": 976,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14000.337502464317,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.3
+    },
+    {
+      "loja_id": 1005,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13154.747637876713,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.2
+    },
+    {
+      "loja_id": 1006,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13231.006862914786,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 6.3
+    },
+    {
+      "loja_id": 1024,
+      "variante": "dias_abertos",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13038.739086733523,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 627,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 6.4
+    },
+    {
+      "loja_id": 1026,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 14246.43921489741,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 6.3
+    },
+    {
+      "loja_id": 1030,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13419.885384415831,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 4.2
+    },
+    {
+      "loja_id": 1060,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13789.205516060707,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 4.3
+    },
+    {
+      "loja_id": 1081,
+      "variante": "dias_abertos",
+      "ordem": [
+        0,
+        1,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13412.620256587841,
+      "origens_avaliadas": 183,
+      "dias_treino_inicial": 568,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "7": 183
+      },
+      "tempo_segundos": 5.1
+    },
+    {
+      "loja_id": 1082,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 13638.739616206432,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 623,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 18,
+        "6": 131
+      },
+      "tempo_segundos": 6.0
+    },
+    {
+      "loja_id": 1092,
+      "variante": "dias_abertos",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aic": 10795.655378259717,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 466,
+      "lacunas_imputadas": 0,
+      "passos_distribuicao": {
+        "4": 3,
+        "5": 23,
+        "6": 125
+      },
+      "tempo_segundos": 3.7
+    }
+  ],
+  "decisoes": [
+    "Série somente com dias abertos e venda > 0; sem zeros de fechamento.",
+    "Passo h = número de dias abertos entre origem e alvo (calendário de funcionamento tratado como conhecido).",
+    "Lacunas de calendário (ex.: 2º semestre de 2014 em parte das lojas) não são imputadas: a série apenas pula os dias ausentes.",
+    "auto_arima não sazonal, mesmos limites do ARIMA original (p,q<=2, d<=1, ordem<=4, AIC).",
+    "Ordens selecionadas apenas com dados até 2015-01-23; update(maxiter=0) até cada origem; previsão truncada em 0."
+  ],
+  "tempo_total_segundos": 59.0,
+  "ambiente": {
+    "git_commit": "943f695a804ce17005ef68043017e80591983036",
+    "git_arvore_modificada": true,
+    "python": "3.12.3",
+    "versoes": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4",
+      "lightgbm": "4.7.0",
+      "flaml": "2.7.0",
+      "statsmodels": "0.15.0",
+      "pmdarima": "2.1.1",
+      "scipy": "1.18.1",
+      "shap": "0.54.1"
+    },
+    "gerado_em_utc": "2026-12-09T19:03:09.834488+00:00"
+  }
+}

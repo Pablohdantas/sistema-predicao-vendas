@@ -1,0 +1,109 @@
+{
+  "tipo": "REVISAO_BANCA_H7_REAJUSTE_MELHOR_ALGORITMO",
+  "busca_origem": "h7_busca_completos",
+  "algoritmo": "xgboost",
+  "configuracao": {
+    "n_estimators": 400,
+    "learning_rate": 0.10440486195134976,
+    "max_depth": 5,
+    "subsample": 0.8893376469207558,
+    "colsample_bytree": 0.885395518331725,
+    "reg_lambda": 0.5393680968359775,
+    "min_child_weight": 2.282177049223474
+  },
+  "atributos_numericos": [
+    "promocao",
+    "promocao_continua",
+    "mes_renovacao_promocao",
+    "feriado",
+    "feriado_escolar",
+    "distancia_concorrente",
+    "dia_semana",
+    "dia_mes",
+    "mes",
+    "semana_ano",
+    "lag_7",
+    "lag_14",
+    "lag_21",
+    "lag_28",
+    "media_movel_7",
+    "media_movel_28"
+  ],
+  "rmse_validacao": 1100.5676627617545,
+  "teste_todas_lojas": {
+    "quantidade": 169494,
+    "rmse": 981.3959642505347,
+    "mae": 664.9125136318115,
+    "r2": 0.8973798353862071,
+    "rmspe": 0.1567240525681744
+  },
+  "teste_63_lojas": {
+    "quantidade": 9682,
+    "rmse": 955.3782451128241,
+    "mae": 675.3284785021093,
+    "r2": 0.9183336232039134,
+    "rmspe": 0.1467496536960037
+  },
+  "teste_63_lojas_por_subgrupo": {
+    "promocao=0": {
+      "quantidade": 5370,
+      "rmse": 844.3162594203059,
+      "mae": 594.317339076321,
+      "r2": 0.9092422486965939,
+      "rmspe": 0.1519683686979098
+    },
+    "promocao=1": {
+      "quantidade": 4312,
+      "rmse": 1077.8068340846603,
+      "mae": 776.2166553844105,
+      "r2": 0.9029113019318382,
+      "rmspe": 0.13997869913214991
+    },
+    "feriado=0": {
+      "quantidade": 9653,
+      "rmse": 952.0433341493582,
+      "mae": 672.7682336854475,
+      "r2": 0.9188628226447294,
+      "rmspe": 0.14630861927327088
+    },
+    "feriado=1": {
+      "quantidade": 29,
+      "rmse": 1740.7211779121947,
+      "mae": 1527.536865234375,
+      "r2": 0.7156199368527872,
+      "rmspe": 0.25408163896875885
+    },
+    "feriado_escolar=0": {
+      "quantidade": 8007,
+      "rmse": 891.6146095080577,
+      "mae": 633.1093348434865,
+      "r2": 0.9268009637316728,
+      "rmspe": 0.14558114024819094
+    },
+    "feriado_escolar=1": {
+      "quantidade": 1675,
+      "rmse": 1214.7954675697817,
+      "mae": 877.1485879197761,
+      "r2": 0.8792105215719808,
+      "rmspe": 0.1522116119269459
+    }
+  },
+  "ambiente": {
+    "git_commit": "943f695a804ce17005ef68043017e80591983036",
+    "git_arvore_modificada": true,
+    "python": "3.12.3",
+    "versoes": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4",
+      "lightgbm": "4.7.0",
+      "flaml": "2.7.0",
+      "statsmodels": "0.15.0",
+      "pmdarima": "2.1.1",
+      "scipy": "1.18.1",
+      "shap": "0.54.1"
+    },
+    "gerado_em_utc": "2026-12-09T17:56:23.121803+00:00"
+  }
+}

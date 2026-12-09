@@ -1,0 +1,1795 @@
+{
+  "tipo": "REVISAO_BANCA_ARIMA_H7_SAZONAL_M7_PROMOCAO",
+  "piloto": false,
+  "lojas": 63,
+  "pares": 9682,
+  "origens": 183,
+  "arima": {
+    "quantidade": 9682,
+    "rmse": 1374.5060002764415,
+    "mae": 944.041384052058,
+    "r2": 0.8309614056169874,
+    "rmspe": 0.19121181079737173
+  },
+  "xgboost_original_mesmos_pares": {
+    "quantidade": 9682,
+    "rmse": 938.1865451873267,
+    "mae": 666.5195352096674,
+    "r2": 0.921246295226774,
+    "rmspe": 0.14474376931682495
+  },
+  "arima_original_63_lojas": {
+    "quantidade": 9682,
+    "rmse": 2576.3125279520823,
+    "mae": 1807.5181986725981,
+    "r2": 0.40613232950734035,
+    "rmspe": 0.3124391982478577
+  },
+  "ordens_frequencia": {
+    "(0, 0, 0)x(1, 1, 0, 7)": 19,
+    "(1, 0, 0)x(1, 1, 1, 7)": 8,
+    "(0, 0, 2)x(1, 1, 1, 7)": 4,
+    "(0, 0, 1)x(1, 1, 1, 7)": 3,
+    "(0, 0, 1)x(1, 1, 0, 7)": 3,
+    "(1, 0, 1)x(1, 1, 1, 7)": 3,
+    "(2, 0, 0)x(0, 1, 1, 7)": 2,
+    "(1, 0, 2)x(1, 1, 1, 7)": 2,
+    "(0, 0, 2)x(0, 1, 1, 7)": 2,
+    "(1, 0, 0)x(1, 1, 0, 7)": 2,
+    "(2, 0, 2)x(1, 1, 0, 7)": 2,
+    "(0, 0, 0)x(0, 1, 1, 7)": 2,
+    "(2, 0, 1)x(0, 1, 1, 7)": 2,
+    "(1, 0, 0)x(0, 1, 1, 7)": 1,
+    "(2, 0, 2)x(0, 1, 1, 7)": 1,
+    "(1, 0, 1)x(1, 1, 0, 7)": 1,
+    "(2, 0, 0)x(1, 1, 1, 7)": 1,
+    "(1, 0, 2)x(1, 1, 0, 7)": 1,
+    "(0, 0, 0)x(1, 1, 1, 7)": 1,
+    "(2, 0, 2)x(1, 1, 1, 7)": 1,
+    "(1, 0, 1)x(0, 1, 1, 7)": 1,
+    "(1, 0, 2)x(0, 1, 1, 7)": 1
+  },
+  "passos_distribuicao": {
+    "7": 9682
+  },
+  "ajustes": [
+    {
+      "loja_id": 13,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 15757.30913720152,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 2847.3975974234777,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 31.6
+    },
+    {
+      "loja_id": 18,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 16206.821774105445,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2173.8834765578463,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 28.8
+    },
+    {
+      "loja_id": 35,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16998.34296490883,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 4329.83613216991,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 26.8
+    },
+    {
+      "loja_id": 43,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16332.813913999567,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2827.4851885104295,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 25.5
+    },
+    {
+      "loja_id": 59,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16164.380898102037,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2187.045982016379,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 17.4
+    },
+    {
+      "loja_id": 77,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16713.205584005602,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 3015.348277460578,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 17.6
+    },
+    {
+      "loja_id": 93,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16440.914464895235,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2384.778942213299,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 17.9
+    },
+    {
+      "loja_id": 103,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 15791.331905560502,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 773.7344853489221,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 43.1
+    },
+    {
+      "loja_id": 108,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 17000.00272179536,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 2312.39394686432,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 29.3
+    },
+    {
+      "loja_id": 129,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 17088.127591799454,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 2973.00005135492,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 25.4
+    },
+    {
+      "loja_id": 148,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16714.062630427572,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2239.2030256418707,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 17.6
+    },
+    {
+      "loja_id": 271,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16690.063782999176,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 4339.869905214871,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 36.4
+    },
+    {
+      "loja_id": 279,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16819.63926096941,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 4231.649045117927,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 30.4
+    },
+    {
+      "loja_id": 289,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16096.577120464826,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2283.5528916315493,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 27.3
+    },
+    {
+      "loja_id": 302,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 15318.46953379945,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1581.2947548658199,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 46.0
+    },
+    {
+      "loja_id": 338,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16596.28122243262,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2845.5016205569013,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 18.1
+    },
+    {
+      "loja_id": 339,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16089.601878961133,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1240.2306037575086,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 39.5
+    },
+    {
+      "loja_id": 345,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 15453.778850703515,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 1665.4410772698127,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 31.5
+    },
+    {
+      "loja_id": 381,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 17019.859141458197,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2575.55693946317,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 17.2
+    },
+    {
+      "loja_id": 397,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 16016.846933732675,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2375.8419437342627,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 28.7
+    },
+    {
+      "loja_id": 403,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16655.596208449857,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2309.480249400489,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 18.2
+    },
+    {
+      "loja_id": 494,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 15256.065922255413,
+      "origens_avaliadas": 183,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2324.0183643202477,
+      "passos_distribuicao": {
+        "7": 183
+      },
+      "tempo_segundos": 40.5
+    },
+    {
+      "loja_id": 502,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 17557.866213608733,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 3729.5322001378054,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 32.5
+    },
+    {
+      "loja_id": 509,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16332.489033007118,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2695.9931926192885,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 18.3
+    },
+    {
+      "loja_id": 512,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 14880.649507035832,
+      "origens_avaliadas": 183,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 436.10966214521716,
+      "passos_distribuicao": {
+        "7": 183
+      },
+      "tempo_segundos": 31.4
+    },
+    {
+      "loja_id": 530,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 15752.434484585674,
+      "origens_avaliadas": 177,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 535.8410668956705,
+      "passos_distribuicao": {
+        "7": 177
+      },
+      "tempo_segundos": 33.5
+    },
+    {
+      "loja_id": 543,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 15189.655753473573,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1995.3935314977193,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 24.0
+    },
+    {
+      "loja_id": 561,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16635.37341604281,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2491.598023895496,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 18.2
+    },
+    {
+      "loja_id": 603,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16799.364362207496,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2851.818169983834,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 38.5
+    },
+    {
+      "loja_id": 612,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16587.59433654422,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 2708.8582191216633,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 26.6
+    },
+    {
+      "loja_id": 628,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16297.82858617963,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2174.123841771696,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 29.0
+    },
+    {
+      "loja_id": 642,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 15323.5172542974,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1196.814109037521,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 43.3
+    },
+    {
+      "loja_id": 649,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 15654.88082345509,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1713.057127974787,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 17.5
+    },
+    {
+      "loja_id": 666,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16759.43877255868,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 3243.572462037598,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 19.0
+    },
+    {
+      "loja_id": 672,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        2,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 16780.679779133836,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2936.586667238628,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 37.8
+    },
+    {
+      "loja_id": 675,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 15635.005226111698,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2003.6338301526332,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 33.0
+    },
+    {
+      "loja_id": 692,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16216.119092220753,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 3174.4363231183297,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 35.6
+    },
+    {
+      "loja_id": 693,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16408.869464451018,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 4632.780708776614,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 27.3
+    },
+    {
+      "loja_id": 703,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 15245.423460451075,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1443.633322132636,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 22.7
+    },
+    {
+      "loja_id": 713,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 17145.62418954511,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 4073.693296743845,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 34.7
+    },
+    {
+      "loja_id": 737,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16556.420092425575,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2530.4782825496745,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 19.3
+    },
+    {
+      "loja_id": 742,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16656.503275910927,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2971.9361143953915,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 39.2
+    },
+    {
+      "loja_id": 769,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 15719.708421730595,
+      "origens_avaliadas": 183,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 988.453003056575,
+      "passos_distribuicao": {
+        "7": 183
+      },
+      "tempo_segundos": 37.4
+    },
+    {
+      "loja_id": 799,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 16941.181026263534,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2654.098011049825,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 18.7
+    },
+    {
+      "loja_id": 810,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16300.223507374725,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1852.3595860631197,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 18.5
+    },
+    {
+      "loja_id": 817,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 18215.93644909593,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 5015.841615549996,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 27.5
+    },
+    {
+      "loja_id": 833,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16230.509912257567,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2349.15712838951,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 19.2
+    },
+    {
+      "loja_id": 850,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16316.012635603001,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2689.466432914728,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 28.5
+    },
+    {
+      "loja_id": 900,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16086.227529826801,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 1652.3956061906326,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 44.1
+    },
+    {
+      "loja_id": 918,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16138.04022987347,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1894.3627941623024,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 19.7
+    },
+    {
+      "loja_id": 928,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16943.909972656227,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 3823.7019995429973,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 19.9
+    },
+    {
+      "loja_id": 941,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 15581.724660709242,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 1895.4202106147493,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 28.6
+    },
+    {
+      "loja_id": 955,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        2,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 15747.996282076154,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1889.6451469368922,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 27.7
+    },
+    {
+      "loja_id": 976,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16385.910515510084,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2975.382385427342,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 28.0
+    },
+    {
+      "loja_id": 1005,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16295.098031678945,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1740.7381505670887,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 23.8
+    },
+    {
+      "loja_id": 1006,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        2,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        1,
+        7
+      ],
+      "aic": 16296.62963830652,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2208.6623840443835,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 49.7
+    },
+    {
+      "loja_id": 1024,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        2,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 15930.857147978924,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2087.0018660026703,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 35.7
+    },
+    {
+      "loja_id": 1026,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 17193.791522540738,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 4394.457965783878,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 19.1
+    },
+    {
+      "loja_id": 1030,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 15661.086714922829,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1779.8086960155397,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 18.7
+    },
+    {
+      "loja_id": 1060,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        0
+      ],
+      "ordem_sazonal": [
+        1,
+        1,
+        0,
+        7
+      ],
+      "aic": 16766.249790837566,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2478.949552044394,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 19.1
+    },
+    {
+      "loja_id": 1081,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        1
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 15408.981104527604,
+      "origens_avaliadas": 183,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 1500.2602846727598,
+      "passos_distribuicao": {
+        "7": 183
+      },
+      "tempo_segundos": 32.5
+    },
+    {
+      "loja_id": 1082,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        1,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 16511.789133683666,
+      "origens_avaliadas": 152,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 0,
+      "exogenas": [
+        "promocao"
+      ],
+      "coef_promocao": 2347.039152898901,
+      "passos_distribuicao": {
+        "7": 152
+      },
+      "tempo_segundos": 34.7
+    },
+    {
+      "loja_id": 1092,
+      "variante": "sazonal_m7_promocao",
+      "ordem": [
+        0,
+        0,
+        2
+      ],
+      "ordem_sazonal": [
+        0,
+        1,
+        1,
+        7
+      ],
+      "aic": 17013.8859031666,
+      "origens_avaliadas": 151,
+      "dias_treino_inicial": 753,
+      "lacunas_imputadas": 184,
+      "exogenas": [
+        "promocao",
+        "promocao_desconhecida"
+      ],
+      "coef_promocao": 2466.994812812627,
+      "passos_distribuicao": {
+        "7": 151
+      },
+      "tempo_segundos": 30.4
+    }
+  ],
+  "decisoes": [
+    "SARIMAX com promoção corrigido: sazonal m=7, D=1 fixo, P,Q<=1; exógenas promocao (+ promocao_desconhecida se houver lacunas no treino).",
+    "Ordens selecionadas por AIC já com a exógena de promoção (no SARIMAX+promo original foram herdadas de uma seleção sem promoção e com D=0).",
+    "Termos de dia da semana (dow_sin/cos, fim_semana) omitidos: a diferenciação sazonal D=1 os anula.",
+    "Promoção dos 7 dias futuros lida retrospectivamente do train.csv (disponibilidade ex ante não comprovada, igual ao original).",
+    "Fechamento = 0 e lacunas imputadas como no ARIMA original.",
+    "Ordens selecionadas apenas com dados até 2015-01-23; update(maxiter=0) até cada origem; previsão truncada em 0."
+  ],
+  "tempo_total_segundos": 310.0,
+  "ambiente": {
+    "git_commit": "943f695a804ce17005ef68043017e80591983036",
+    "git_arvore_modificada": true,
+    "python": "3.12.3",
+    "versoes": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4",
+      "lightgbm": "4.7.0",
+      "flaml": "2.7.0",
+      "statsmodels": "0.15.0",
+      "pmdarima": "2.1.1",
+      "scipy": "1.18.1",
+      "shap": "0.54.1"
+    },
+    "gerado_em_utc": "2026-12-09T19:20:06.830814+00:00"
+  }
+}
