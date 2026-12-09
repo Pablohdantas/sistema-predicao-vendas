@@ -28,6 +28,7 @@ type PrevisaoDia = {
   horizonte_dias: number
   data_prevista: string
   vendas_previstas: number
+  fechado_previsto?: boolean
 }
 type ResultadoSemanal = {
   execucao_id: string
@@ -39,6 +40,8 @@ type ResultadoSemanal = {
   previsoes: PrevisaoDia[]
   total_semanal_previsto: number
   observacao?: string
+  dias_fechados_habituais?: string[]
+  regra_fechamento_habitual?: string
 }
 type ContribuicaoSHAP = {
   atributo: string
@@ -52,7 +55,9 @@ type ExplicacaoSemanal = {
   horizonte_dias: number
   algoritmo: string
   vendas_previstas: number
-  explicabilidade: {
+  fechado_previsto?: boolean
+  mensagem?: string
+  explicabilidade: null | {
     metodo: string
     valor_base: number
     previsao_bruta: number
@@ -66,6 +71,10 @@ type Props = {
   lojas: string[]
   treinamentoConcluido: boolean
 }
+const ROTULO_FECHADO = 'Fechado (habitual)'
+const DICA_FECHADO =
+  'A loja operou em menos de 10% das semanas do histórico neste dia da semana ' +
+  '(ex.: domingos), por isso a previsão é 0.'
 function formatarNumero(valor: number): string {
   return new Intl.NumberFormat('pt-BR', {
     minimumFractionDigits: 2,
@@ -257,9 +266,11 @@ treinamentoConcluido,
       dia: `Dia ${item.horizonte_dias}`,
       data: formatarData(item.data_prevista),
       vendas: item.vendas_previstas,
+      fechado: Boolean(item.fechado_previsto),
     })) ?? []
+  const haDiaFechado = dadosGrafico.some((item) => item.fechado)
   const contribuicoes =
-    explicacao?.explicabilidade.principais_contribuicoes.map(
+    explicacao?.explicabilidade?.principais_contribuicoes.map(
       (item) => ({
         atributo: nomeAtributo(item.atributo),
         nomeOriginal: item.atributo,
@@ -381,8 +392,10 @@ margin={{
                 <XAxis dataKey="dia" />
                 <YAxis width={75} />
                 <Tooltip
-formatter={(valor) =>
-                    formatarNumero(Number(valor))
+formatter={(valor, _nome, item) =>
+                    item?.payload?.fechado
+                      ? [ROTULO_FECHADO, 'Vendas previstas']
+                      : [formatarNumero(Number(valor)), 'Vendas previstas']
                   }
                 />
                 <Line
@@ -391,7 +404,20 @@ dataKey="vendas"
 type="monotone"
 stroke="#21836a"
 strokeWidth={3}
-dot={{ r: 4 }}
+dot={(props: { cx?: number; cy?: number; index?: number; payload?: { fechado?: boolean } }) => {
+                    const { cx = 0, cy = 0, index = 0, payload } = props
+                    if (!payload?.fechado) {
+                      return <circle key={index} cx={cx} cy={cy} r={4} fill="#21836a" />
+                    }
+                    return (
+                      <g key={index}>
+                        <circle cx={cx} cy={cy} r={6} fill="#ffffff" stroke="#7e8b98" strokeWidth={2} />
+                        <text x={cx} y={cy - 12} textAnchor="middle" fontSize={11} fill="#7e8b98">
+                          {ROTULO_FECHADO}
+                        </text>
+                      </g>
+                    )
+                  }}
 activeDot={{ r: 6 }}
                 />
               </LineChart>
@@ -446,8 +472,12 @@ style={{
                           '1px solid rgba(128,128,128,.2)',
                       }}
                     >
-                      {formatarNumero(
-                        item.vendas_previstas,
+                      {item.fechado_previsto ? (
+                        <span title={DICA_FECHADO} style={{ color: '#7e8b98', cursor: 'help' }}>
+                          {ROTULO_FECHADO} ⓘ
+                        </span>
+                      ) : (
+                        formatarNumero(item.vendas_previstas)
                       )}
                     </td>
                   </tr>
@@ -471,6 +501,11 @@ style={{ padding: 12 }}
               </tfoot>
             </table>
           </div>
+          {haDiaFechado && (
+            <p className="previsao-observacao">
+              <strong>{ROTULO_FECHADO}:</strong> {DICA_FECHADO}
+            </p>
+          )}
           <div
 className="shap-container"
 style={{ marginTop: 24 }}
@@ -507,6 +542,7 @@ value={item.horizonte_dias}
                       >
                         Dia {item.horizonte_dias} —{' '}
                         {formatarData(item.data_prevista)}
+                        {item.fechado_previsto ? ` (${ROTULO_FECHADO.toLowerCase()})` : ''}
                       </option>
                     ))}
                   </select>
@@ -541,7 +577,13 @@ className="spin"
                   ))}
               </button>
             </div>
-            {explicacao && mostrarShap && (
+            {explicacao && mostrarShap && !explicacao.explicabilidade && (
+              <div className="previsao-observacao" role="status" style={{ marginTop: 20 }}>
+                <strong>{ROTULO_FECHADO}.</strong>{' '}
+                {explicacao.mensagem ?? DICA_FECHADO}
+              </div>
+            )}
+            {explicacao && mostrarShap && explicacao.explicabilidade && (
               <div style={{ marginTop: 20 }}>
                 <div className="shap-resumo">
                   <div>

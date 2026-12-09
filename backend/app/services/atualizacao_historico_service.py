@@ -152,8 +152,18 @@ def _proximas_previsoes(pasta: Path, combinado: pd.DataFrame, lojas: set[int]) -
     artefato = joblib.load(pasta / "multihorizonte" / "modelo_multihorizonte.joblib")
     if not isinstance(artefato, dict) or artefato.get("tipo") != "multihorizonte":
         raise ValueError("Modelo operacional inválido.")
+    from backend.app.services.calendario_funcionamento_service import (
+        aplicar_fechamento_habitual,
+        dias_fechados_habituais,
+    )
+
     resultados = gerar_previsoes_semanais(combinado, artefato["modelo"], artefato["preprocessamento"])
-    return [resultado for resultado in resultados if int(resultado["loja_id"]) in lojas]
+    # Mesma regra da rota semanal: dias de fechamento habitual são previstos como 0.
+    return [
+        aplicar_fechamento_habitual(resultado, dias_fechados_habituais(combinado, int(resultado["loja_id"])))
+        for resultado in resultados
+        if int(resultado["loja_id"]) in lojas
+    ]
 
 
 def atualizar_historico(execucao_id: str, conteudo: bytes, nome_arquivo: str) -> dict:

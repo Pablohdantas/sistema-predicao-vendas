@@ -167,14 +167,18 @@ Regras de estado:
 
 **Processamento:** os atributos das 7 datas seguintes à última venda observada da loja são calculados apenas com informação conhecida até a origem. As variáveis comerciais futuras não são usadas. As previsões são truncadas em 0.
 
+**Fechamento habitual** (`services/calendario_funcionamento_service.py`): um dia da semana é "fechado habitualmente" para a loja quando ela operou (registro com vendas > 0) em menos de 10% das ocorrências desse dia da semana entre a primeira e a última data do histórico. Nesses dias a previsão é 0, com `"fechado_previsto": true`, e o total semanal desconsidera o dia. A mesma regra vale para a próxima previsão gerada por `/historico/.../atualizar`.
+
 **Registro imutável:** a previsão é gravada em `<id>/previsoes_registradas/loja_<loja>_<origem>.json`. Novas chamadas para a mesma origem devolvem o registro, sem gerar uma previsão nova.
 
 **Saída 200:**
 ```json
 {"execucao_id": "...", "loja_id": 1, "data_origem": "2015-07-31", "algoritmo": "xgboost",
  "tipo_modelo": "multihorizonte", "horizonte_dias": 7,
- "previsoes": [{"horizonte_dias": 1, "data_prevista": "2015-08-01", "vendas_previstas": 4852.74}, "... até 7"],
- "total_semanal_previsto": 32345.1, "observacao": "...", "registrado_em": "..."}
+ "previsoes": [{"horizonte_dias": 1, "data_prevista": "2015-08-01", "vendas_previstas": 4852.74, "fechado_previsto": false},
+               {"horizonte_dias": 2, "data_prevista": "2015-08-02", "vendas_previstas": 0.0, "fechado_previsto": true}, "... até 7"],
+ "total_semanal_previsto": 27681.68, "dias_fechados_habituais": ["domingo"],
+ "regra_fechamento_habitual": "...", "observacao": "...", "registrado_em": "..."}
 ```
 
 **Códigos:**
@@ -190,11 +194,13 @@ Regras de estado:
 **Saída 200:**
 ```json
 {"execucao_id": "...", "loja_id": 1, "data_origem": "...", "data_prevista": "...", "horizonte_dias": 1,
- "algoritmo": "...", "vendas_previstas": 4852.74,
+ "algoritmo": "...", "vendas_previstas": 4852.74, "fechado_previsto": false,
  "explicabilidade": {"metodo": "SHAP", "valor_base": 0.0, "previsao_bruta": 0.0, "diferenca_reconstrucao": 0.0,
                      "principais_contribuicoes": [{"atributo": "lag_7", "contribuicao": 0.0}, "... (10, por |valor|)"],
                      "observacao": "SHAP mostra contribuições à saída do modelo, não causalidade. ..."}}
 ```
+
+Em dia de **fechamento habitual**, não há SHAP: a resposta é 200 com `"vendas_previstas": 0.0`, `"fechado_previsto": true`, `"explicabilidade": null` e `"mensagem": "A loja 1 costuma fechar aos domingos; por isso a previsão deste dia é 0 e não há explicação SHAP. ..."`.
 
 **Códigos:**
 - **404:** como na rota 8.

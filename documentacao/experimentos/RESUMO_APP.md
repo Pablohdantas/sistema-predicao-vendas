@@ -196,7 +196,7 @@ Script: `dados/scripts/revisao_banca/analisar_ablacao_validacao.py`. É só aná
 
 ## Achados que exigem atenção (não alterados)
 
-1. **Previsão em dias fechados:** a aplicação prevê vendas para dias em que a loja fecha, como os domingos (ver 2a). Uma correção possível é aceitar o calendário de funcionamento, ou zerar as previsões em dias sem histórico de abertura naquele dia da semana.
+1. **Previsão em dias fechados:** corrigido depois desta etapa; ver a seção 8.
 2. **Figura 5:** a "semana real" usada na demonstração é a semana anterior copiada. Isso precisa ser dito na legenda ou no texto.
 3. **Rotas legadas ainda registradas:** 10 rotas do protótipo continuam ativas, e uma delas depende de `backend/modelos/modelo_global.joblib` (o modelo do RMSE de 977,34). Vale avaliar se devem ser removidas ou ao menos marcadas como obsoletas.
 4. **Erro 500 em falha interna:** em `atualizacao_historico_service`, um `RuntimeError` ("Não foi possível gerar a próxima previsão...") não é tratado pelo router e vira HTTP 500.
@@ -216,3 +216,9 @@ Script: `dados/scripts/revisao_banca/analisar_ablacao_validacao.py`. É só aná
 | `backend/app/main.py` | router duplicado removido |
 | `tests/test_rotas.py` | teste de regressão |
 | `README.md` | novo |
+
+---
+
+## 8. Correção: previsão em dias de fechamento habitual
+
+A aplicação previa vendas para os sete dias do calendário, inclusive dias em que a loja não abre, como os domingos da loja 1 (4.663 vendas previstas para 02/08/2015 na Figura 5). A correção, em `backend/app/services/calendario_funcionamento_service.py`, infere o calendário de cada loja do próprio histórico, sem mudar o template CSV: um dia da semana é **fechado habitualmente** quando a loja operou (registro com vendas > 0) em menos de 10% das ocorrências desse dia da semana entre a primeira e a última data do histórico. Nesses dias, a previsão semanal devolve 0 com `"fechado_previsto": true` e o total semanal desconsidera o dia; a explicação SHAP desse dia devolve uma mensagem (“A loja 1 costuma fechar aos domingos...”) em vez das contribuições; e a próxima previsão gerada pela atualização do histórico usa a mesma regra. No frontend, o dia aparece como **“Fechado (habitual)”** na tabela, no gráfico e no seletor do SHAP, com uma dica curta explicando a regra. O modelo e a avaliação do teste externo não mudaram (continuam só com dias abertos), assim como as métricas das seções 2b e 2c. Registros de previsão já gravados são imutáveis e não foram reescritos. Testes: `tests/test_fechamento_habitual.py` cobre loja que fecha aos domingos, loja que abre todos os dias, loja com poucos domingos abertos (3 de 40, abaixo de 10%), o limite exato de 10%, registros com venda 0 e as duas rotas; a suíte completa tem 55 testes aprovados. Para refazer a Figura 5 sem alterar a execução piloto, foi criada a cópia `backend/execucoes/817f57eccb4d46848c01e6c6b03453fa` (mesmo modelo, histórico do upload até 31/07/2015): a previsão da loja 1 mantém os seis dias abertos idênticos aos da figura original e passa a ter o domingo 02/08 como fechado, com total semanal de **27.681,68** (antes 32.345,10).
