@@ -1,0 +1,33 @@
+@startuml implantacao
+' Implantação atual (uso local / piloto): um único processo Uvicorn, sem banco de dados.
+node "Máquina do usuário / servidor local" as Host {
+  node "Navegador" as Browser {
+    artifact "SPA React (build Vite)" as SPA
+  }
+  node "Node.js — Vite dev server :5173" as Vite {
+    artifact "frontend/ (React 19, axios, Recharts)" as FrontSrc
+    component "proxy /api -> http://127.0.0.1:8000\n(remove o prefixo /api)" as Proxy
+  }
+  node "Python 3.12 (.venv) — Uvicorn :8000\n(1 processo, treino em thread)" as Uvicorn {
+    artifact "backend.app.main:app (FastAPI)" as App
+    artifact "dados/scripts/template.py" as Tpl
+    component "FLAML · LightGBM · XGBoost ·\nSHAP · pandas · scikit-learn" as Libs
+  }
+  folder "Sistema de arquivos" as FS {
+    folder "backend/execucoes/<id>/" as Exec
+    folder "backend/modelos/ «legado»" as Modelos
+  }
+}
+Browser --> Vite : HTTP :5173
+SPA ..> Proxy : chamadas /api/*
+Proxy --> App : HTTP :8000
+App --> Tpl
+App --> Libs
+App --> Exec : leitura/escrita\n(CSV, JSON, joblib)
+App --> Modelos : rotas legadas
+note bottom of Uvicorn
+  Treinos não são distribuídos: um por processo
+  (EXECUCAO_ATIVA); limite de 5.000 registros
+  no pipeline multi-horizonte.
+end note
+@enduml

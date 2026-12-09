@@ -1,0 +1,48 @@
+@startuml atividades_treino
+' Atividades do treino multi-horizonte (routers/treinamento_semanal.py +
+' services/pipeline_multihorizonte_service.executar_pipeline_multihorizonte).
+start
+:POST /treinamentos-semanais/{id}\n{tentativas 1–30, tempo_por_algoritmo 1–1800 s};
+if (ID válido e execução existe?) then (não)
+  :404 / 422;
+  stop
+endif
+if (outro treino ativo, multihorizonte/ existente\nou status em_andamento/concluido?) then (sim)
+  :409 (não sobrescreve);
+  stop
+endif
+:grava status em_andamento;
+:inicia thread daemon;
+:responde 202;
+fork
+  :lê dataset.csv;
+  if (mais de 5.000 registros ou vendas inválidas?) then (sim)
+    :status = falhou;
+    stop
+  endif
+  :preparar_exemplos: para cada loja e origem,\natributos conhecidos até a origem\n(lags 0/7/14/21/28, médias 7/28, contagens,\nestáticos, calendário da data-alvo, horizonte_dias);
+  :dividir_dataset_multihorizonte:\nprimeiros 80% das datas = treino; restante = teste externo;
+  :criar_dobras_multihorizonte:\n2, 3 ou 4 dobras expansivas (conforme dias de histórico);
+  partition "competir_modelos" {
+    repeat :algoritmo ∈ {lgbm, xgboost};
+      :FLAML tune.run (num_samples = tentativas,\ntime_budget_s = tempo_por_algoritmo,\nponto inicial fixo, métrica RMSE);
+      :cada configuração: treina e valida em todas as dobras;
+    repeat while (há outro algoritmo?)
+    :vencedor = menor RMSE de validação;
+  }
+  :ajusta pré-processamento no treino e\ntreina o modelo de avaliação (vencedor);
+  :avalia no teste externo:\nRMSE/MAE agregado e por horizonte H1..H7;
+  :reajusta pré-processamento e modelo operacional\ncom treino + teste (mesmos hiperparâmetros);
+  :gera previsões futuras de 7 dias por loja;
+  :_persistir_artefatos (pasta temporária -> rename atômico);
+  if (4 artefatos obrigatórios presentes?) then (sim)
+    :status = concluido\n(algoritmo_vencedor, avaliacao_externa);
+  else (não)
+    :status = falhou;
+  endif
+  :libera EXECUCAO_ATIVA;
+fork again
+  :frontend consulta GET /treinamentos-semanais/{id}\naté status ≠ em_andamento;
+end fork
+stop
+@enduml

@@ -1,0 +1,46 @@
+@startuml casos_de_uso
+' Casos de uso da aplicação, a partir das rotas usadas pelo frontend (frontend/src/AppRotas.tsx)
+' e dos routers registrados em backend/app/main.py.
+left to right direction
+skinparam packageStyle rectangle
+actor "Gestor / analista\nde vendas" as Gestor
+actor "Thread de treino\n(processo local)" as Thread <<sistema>>
+
+rectangle "Sistema de Predição de Vendas" {
+  usecase "UC1 Enviar histórico CSV\n(POST /datasets/upload)" as UC1
+  usecase "UC1.1 Validar template\n(colunas, datas, vendas,\nbinárias, duplicatas, frequência)" as UC11
+  usecase "UC2 Listar execuções\n(GET /execucoes/)" as UC2
+  usecase "UC3 Iniciar AutoML semanal\n(POST /treinamentos-semanais/{id})" as UC3
+  usecase "UC3.1 Otimizar LightGBM e XGBoost\n(FLAML + validação temporal)" as UC31
+  usecase "UC3.2 Avaliar no teste externo\n(RMSE/MAE por horizonte H1..H7)" as UC32
+  usecase "UC4 Acompanhar status do treino\n(GET /treinamentos-semanais/{id})" as UC4
+  usecase "UC5 Consultar lojas\n(GET /previsoes/execucoes/{id}/lojas)" as UC5
+  usecase "UC6 Prever os próximos 7 dias\n(POST .../lojas/{loja}/semanal)" as UC6
+  usecase "UC6.1 Registrar previsão imutável\npor origem" as UC61
+  usecase "UC7 Explicar previsão de um dia\n(SHAP, POST .../semanal/explicacao/{dia})" as UC7
+  usecase "UC8 Informar vendas reais da semana\n(POST /historico/execucoes/{id}/atualizar)" as UC8
+  usecase "UC8.1 Avaliar previsão x real\ne gerar próxima semana" as UC81
+  usecase "UC9 Consultar avaliações semanais\n(GET /historico/execucoes/{id}/avaliacoes)" as UC9
+}
+
+Gestor --> UC1
+Gestor --> UC2
+Gestor --> UC3
+Gestor --> UC4
+Gestor --> UC5
+Gestor --> UC6
+Gestor --> UC7
+Gestor --> UC8
+Gestor --> UC9
+UC1 ..> UC11 : <<include>>
+UC3 ..> UC31 : <<include>>
+UC3 ..> UC32 : <<include>>
+UC6 ..> UC61 : <<include>>
+UC8 ..> UC81 : <<include>>
+UC7 ..> UC6 : <<extend>>
+UC31 <-- Thread
+note right of UC8
+  Sem retreinamento: o modelo
+  operacional é reaproveitado.
+end note
+@enduml

@@ -2,7 +2,7 @@
 
 Gerado em 2026-12-09, a partir do commit `943f695` (branch `feature/experimentos-cientificos`).
 
-**Escopo.** Todos os resultados novos estão em `dados/processados/experimentos/revisao_banca/` e os scripts novos em `dados/scripts/revisao_banca/`. Nenhum script ou resultado original foi alterado. Os 433 arquivos de `cientifico_h7_flaml/`, `cientifico_h7/`, `baselines_h7/` e `shap_global_h7/` foram conferidos por SHA-256 antes e depois (`hashes_resultados_originais.sha256`).
+**Escopo.** Os resultados resumidos (relatórios, resumos `.json` e tabelas de métricas, Diebold-Mariano e SHAP) estão versionados em `documentacao/experimentos/revisao_banca/`; os scripts, em `dados/scripts/revisao_banca/`. Os artefatos pesados (modelos `.joblib`, CSVs de previsões e pareados, logs e pilotos) ficam só na máquina do experimento, em `dados/processados/experimentos/revisao_banca/`, que não é versionada, e podem ser regenerados pelos scripts. Nenhum script ou resultado original foi alterado. Os 433 arquivos de `cientifico_h7_flaml/`, `cientifico_h7/`, `baselines_h7/` e `shap_global_h7/` foram conferidos por SHA-256 antes e depois (`hashes_resultados_originais.sha256`).
 
 **Avaliação comum.** Exceto quando indicado, todas as métricas de teste usam os mesmos 9.682 pares (63 lojas × 183 origens diárias, H7), com corte em 2015-01-23. A validação usa as mesmas 4 dobras expansivas de 28 dias do experimento original.
 
@@ -54,7 +54,7 @@ Gerado em 2026-12-09, a partir do commit `943f695` (branch `feature/experimentos
 - **Validação × teste.** A piora é bem maior na validação (+47 a +53%) que no teste (+10 a +16%). A causa não foi investigada. A hipótese é que as dobras de validação concentram mais semanas de promoção e feriados (inclui dezembro).
 - **Feriados.** A queda de RMSE nos 29 dias de feriado não tem poder estatístico.
 
-**Arquivos:** `h7_config_original_completos/`, `h7_config_original_sem_indicadores/`, `h7_busca_sem_indicadores/`
+**Arquivos:** `documentacao/experimentos/revisao_banca/h7_config_original_completos/`, `documentacao/experimentos/revisao_banca/h7_config_original_sem_indicadores/` e `documentacao/experimentos/revisao_banca/h7_busca_sem_indicadores/` (relatório e tentativas).
 
 ---
 
@@ -98,7 +98,7 @@ As faixas do Random Forest foram limitadas por memória: a máquina tem cerca de
 
 **Decisão do autor:** o modelo final do TCC passa a ser o LightGBM vencedor da nova busca, escolhido pela validação.
 
-**Arquivos:** `h7_busca_completos/` e `h7_busca_completos_xgboost_melhor/`, ambos com `tentativas_<algoritmo>.csv`, previsões, modelo e relatório.
+**Arquivos:** `documentacao/experimentos/revisao_banca/h7_busca_completos/` (relatório e `tentativas_<algoritmo>.csv`) e `documentacao/experimentos/revisao_banca/h7_busca_completos_xgboost_melhor/relatorio_h7.json`. Previsões e modelos ficam só em `dados/processados/`.
 
 ---
 
@@ -132,7 +132,7 @@ As faixas do Random Forest foram limitadas por memória: a máquina tem cerca de
 - A promoção futura vem do registro retrospectivo, como no original: a disponibilidade ex ante não foi comprovada.
 - O coeficiente da promoção ficou positivo em todas as lojas, com mediana de 2349 de vendas por dia (faixa de 436 a 5016).
 
-**Arquivos:** `arima_dias_abertos/`, `arima_sazonal_m7/`, `arima_sazonal_m7_promocao/`, cada um com CSV pareado, resumo e ajustes por loja. Pilotos com 2 lojas em `_piloto/`.
+**Arquivos:** `documentacao/experimentos/revisao_banca/arima_dias_abertos/`, `documentacao/experimentos/revisao_banca/arima_sazonal_m7/` e `documentacao/experimentos/revisao_banca/arima_sazonal_m7_promocao/`, cada um com o resumo `.json` (inclui os ajustes por loja). Os CSVs pareados e os pilotos com 2 lojas ficam só em `dados/processados/`.
 
 ---
 
@@ -173,7 +173,7 @@ As faixas do Random Forest foram limitadas por memória: a máquina tem cerca de
 
 **Nota de interpretação.** O SARIMAX com promoção e os modelos com indicadores usam a promoção da data-alvo. A comparação sem essa informação futura é a do XGBoost sem indicadores contra os ARIMAs e o ingênuo t-14, e ele vence todas.
 
-**Arquivos:** `diebold_mariano/diebold_mariano_h7_revisao.{csv,json}`, `ingenuos_h7/` (t-7 e t-14 salvos em arquivo; os valores batem com `auditar_baselines_h7.py`).
+**Arquivos:** `documentacao/experimentos/revisao_banca/diebold_mariano/diebold_mariano_h7_revisao.{csv,json}` e `documentacao/experimentos/revisao_banca/ingenuos_h7/resumo_ingenuos_h7.json` (os valores de t-7 e t-14 batem com `auditar_baselines_h7.py`).
 
 ---
 
@@ -204,7 +204,7 @@ As faixas do Random Forest foram limitadas por memória: a máquina tem cerca de
 - No LightGBM final, a concordância com a permutação caiu para 0,764. Continua acima do limiar de 0,7, mas com folga menor; a permutação marginal é sensível a atributos correlacionados, como lags e médias móveis.
 - Para o XGBoost original, a análise reproduz o valor do TCC (0,8458).
 
-**Arquivos:** `shap_h2/{lightgbm_final,xgboost_original}/`, com `importancias_shap.csv`, `concordancia_*.csv`, `metricas_retreinamentos.csv` e `resumo_h2_shap.json`.
+**Arquivos:** `documentacao/experimentos/revisao_banca/shap_h2/{lightgbm_final,xgboost_original}/`, com `importancias_shap.csv`, `concordancia_*.csv`, `metricas_retreinamentos.csv` e `resumo_h2_shap.json`.
 
 ---
 
@@ -258,7 +258,7 @@ Também criei `pytest.ini` (marcador `lento`) e `requirements-dev.txt` (`pytest>
 - Explicar que o H2 foi reforçado com subamostras disjuntas e retreinamentos; registrar que a concordância com a permutação caiu para 0,764.
 - Unificar o número de todas as lojas (977,34 × 967,15).
 
-## Estrutura de `revisao_banca/`
+## Estrutura de `documentacao/experimentos/revisao_banca/`
 ```
 h7_config_original_{completos,sem_indicadores}/   item 1 (reprodução e ablação direta)
 h7_busca_sem_indicadores/                          item 1 (ablação com busca)
@@ -266,8 +266,8 @@ h7_busca_completos/  h7_busca_completos_xgboost_melhor/   item 2
 arima_{dias_abertos,sazonal_m7,sazonal_m7_promocao}/      item 3
 ingenuos_h7/  diebold_mariano/                     item 4
 shap_h2/{lightgbm_final,xgboost_original}/         item 5
-_piloto/  logs/  hashes_resultados_originais.sha256
 ```
+Só em `dados/processados/experimentos/revisao_banca/` (não versionado): modelos, previsões, CSVs pareados, `_piloto/`, `logs/` e `hashes_resultados_originais.sha256`.
 **Scripts** (`dados/scripts/revisao_banca/`): `comum.py`, `executar_h7_revisao.py`, `reajustar_melhor_algoritmo.py`, `comparar_arima_h7_revisao.py`, `persistir_ingenuos_h7.py`, `diebold_mariano_revisao.py`, `avaliar_shap_h2_revisao.py`.
 
-**Atenção:** `dados/processados/` está no `.gitignore`, então estes resultados e este resumo **não entram no git**. Os scripts, os testes, `pytest.ini` e `requirements-dev.txt` estão como arquivos novos não versionados. Nada foi commitado nem enviado (push).
+**Versionamento:** scripts, testes, `pytest.ini`, `requirements-dev.txt`, este resumo e os resultados resumidos foram commitados em `5de20e8` (sem push). Os `.csv` desta pasta foram adicionados com `git add -f`, porque o `.gitignore` ignora `*.csv`.

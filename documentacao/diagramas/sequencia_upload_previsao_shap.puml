@@ -1,0 +1,71 @@
+@startuml sequencia_upload_previsao_shap
+' Sequência real: upload -> validação -> treino -> previsão -> SHAP.
+autonumber
+actor Gestor
+participant "Frontend\n(React)" as FE
+participant "routers.datasets" as RD
+participant "validacao_csv_service\n+ template.validar_template" as VAL
+participant "execucoes_service" as EX
+participant "routers.treinamento_semanal" as RT
+participant "Thread\nexecutar_tarefa" as TH
+participant "pipeline_multihorizonte_service" as PIPE
+participant "routers.previsoes_semanais" as RP
+participant "registro_previsoes_service" as REG
+database "backend/execucoes/<id>" as FS
+
+Gestor -> FE : escolhe CSV
+FE -> RD : POST /datasets/upload (multipart "arquivo")
+RD -> VAL : validar_csv(conteudo, nome)
+VAL --> RD : relatório (valido, erros, avisos)
+alt CSV válido
+  RD -> EX : salvar_execucao(conteudo, relatório)
+  EX -> FS : dataset.csv + validacao.json
+  RD --> FE : 200 {execucao_id, status: aguardando_treinamento}
+else conteúdo inválido
+  RD --> FE : 200 {valido: false, status: rejeitado, erros}
+else extensão / vazio / > 100 MB / ilegível
+  RD --> FE : 422 {detail}
+end
+
+FE -> RT : POST /treinamentos-semanais/{id} {tentativas, tempo_por_algoritmo}
+RT -> FS : status_multihorizonte.json (em_andamento)
+RT -> TH ** : threading.Thread(daemon).start()
+RT --> FE : 202 {status: em_andamento}
+activate TH
+TH -> PIPE : executar_pipeline_multihorizonte()
+activate PIPE
+PIPE -> PIPE : exemplos H1..H7 por loja (atributos até a origem)
+PIPE -> PIPE : divisão externa 80/20 + dobras expansivas
+PIPE -> PIPE : FLAML: LightGBM x XGBoost (RMSE de validação)
+PIPE -> PIPE : modelo de avaliação (treino) -> métricas no teste externo
+PIPE -> PIPE : modelo operacional (histórico completo)
+PIPE -> FS : multihorizonte/ (2 .joblib, relatorio.json,\nprevisoes_teste.csv, previsoes_futuras.json)
+deactivate PIPE
+TH -> FS : status concluido (ou falhou)
+deactivate TH
+
+loop até concluir
+  FE -> RT : GET /treinamentos-semanais/{id}
+  RT -> FS : lê status
+  RT --> FE : 200 {status, algoritmo_vencedor, avaliacao_externa}
+end
+
+Gestor -> FE : escolhe loja
+FE -> RP : POST /previsoes/execucoes/{id}/lojas/{loja}/semanal
+RP -> FS : carrega modelo_multihorizonte.joblib (lru_cache)\ne histórico (historico_atualizado.csv | dataset.csv)
+RP -> RP : gerar_entradas_futuras_loja -> 7 linhas\n-> predict -> max(0, ŷ)
+RP -> REG : consultar_previsao_registrada(origem)
+alt já registrada
+  REG --> RP : registro existente
+else nova
+  RP -> REG : registrar_previsao()
+  REG -> FS : previsoes_registradas/loja_<loja>_<origem>.json
+end
+RP --> FE : 200 {previsoes H1..H7, total_semanal_previsto}
+
+Gestor -> FE : seleciona um dia
+FE -> RP : POST .../semanal/explicacao/{dia}
+RP -> RP : TreeExplainer(modelo) (lru_cache)\nSHAP da linha do dia
+RP -> RP : confere valor_base + Σ contribuições ≈ saída bruta (tol. 0,1)
+RP --> FE : 200 {valor_base, principais_contribuicoes (top 10)}
+@enduml

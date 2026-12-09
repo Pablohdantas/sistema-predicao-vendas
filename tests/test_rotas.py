@@ -20,6 +20,24 @@ class TestRotasBasicas(ApiIsoladaTestCase):
             self.assertIn(rota, caminhos)
 
 
+    def test_rotas_nao_duplicadas(self):
+        # Regressão: main.py registrava treinamento_semanal_router duas vezes.
+        # Nesta versão do FastAPI os routers incluídos não aparecem achatados em app.routes;
+        # a duplicata se manifesta como "Duplicate Operation ID" ao gerar o OpenAPI.
+        import warnings
+
+        from backend.app.main import app
+        app.openapi_schema = None
+        try:
+            with warnings.catch_warnings(record=True) as avisos:
+                warnings.simplefilter('always')
+                app.openapi()
+        finally:
+            app.openapi_schema = None
+        duplicadas = [str(a.message) for a in avisos if 'Duplicate Operation ID' in str(a.message)]
+        self.assertEqual(duplicadas, [])
+
+
 class TestUpload(ApiIsoladaTestCase):
     def test_upload_valido_cria_execucao(self):
         r = self.enviar(dataset_sintetico(dias=120))
