@@ -265,7 +265,10 @@ treinamentoConcluido,
     resultado?.previsoes.map((item) => ({
       dia: `Dia ${item.horizonte_dias}`,
       data: formatarData(item.data_prevista),
-      vendas: item.vendas_previstas,
+      // Dia de fechamento habitual: a linha é interrompida (null) e o dia
+      // aparece só como marcador próprio sobre o zero, na série vendasFechado.
+      vendas: item.fechado_previsto ? null : item.vendas_previstas,
+      vendasFechado: item.fechado_previsto ? 0 : null,
       fechado: Boolean(item.fechado_previsto),
     })) ?? []
   const haDiaFechado = dadosGrafico.some((item) => item.fechado)
@@ -404,10 +407,21 @@ dataKey="vendas"
 type="monotone"
 stroke="#21836a"
 strokeWidth={3}
-dot={(props: { cx?: number; cy?: number; index?: number; payload?: { fechado?: boolean } }) => {
-                    const { cx = 0, cy = 0, index = 0, payload } = props
-                    if (!payload?.fechado) {
-                      return <circle key={index} cx={cx} cy={cy} r={4} fill="#21836a" />
+connectNulls={false}
+dot={{ r: 4, fill: '#21836a' }}
+activeDot={{ r: 6 }}
+                />
+                <Line
+name="Vendas previstas"
+dataKey="vendasFechado"
+stroke="none"
+legendType="none"
+isAnimationActive={false}
+activeDot={false}
+dot={(props: { cx?: number; cy?: number; index?: number; value?: number | null }) => {
+                    const { cx, cy, index = 0, value } = props
+                    if (value == null || cx == null || cy == null) {
+                      return <g key={index} />
                     }
                     return (
                       <g key={index}>
@@ -418,7 +432,6 @@ dot={(props: { cx?: number; cy?: number; index?: number; payload?: { fechado?: b
                       </g>
                     )
                   }}
-activeDot={{ r: 6 }}
                 />
               </LineChart>
             </ResponsiveContainer>
