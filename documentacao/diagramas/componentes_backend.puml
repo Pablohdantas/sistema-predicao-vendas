@@ -1,0 +1,97 @@
+@startuml componentes_backend
+' Componentes e módulos reais do backend (backend/app) e suas dependências.
+skinparam componentStyle rectangle
+
+package "Frontend (React 19 + Vite + Recharts)" {
+  [Páginas: Entrada, Treinamento,\nDashboard, Previsões, Histórico] as UI
+  [services/api.ts (axios, baseURL /api)] as ApiTs
+}
+
+package "backend/app" {
+  [main.py (FastAPI app)] as Main
+  package "routers" {
+    [datasets] as RDatasets
+    [execucoes] as RExec
+    [treinamento_semanal] as RTreinoSem
+    [previsoes_semanais] as RPrevSem
+    [historico] as RHist
+    [previsoes_automaticas] as RPrevAuto
+    [treinamentos «legado»] as RTreino
+    [avaliacoes «legado»] as RAval
+    [previsoes «legado»] as RPrev
+  }
+  package "services" {
+    [validacao_csv_service] as SValid
+    [execucoes_service] as SExec
+    [treinamento_service\n(pasta_da_execucao)] as STreino
+    [previsao_service\n(validar_execucao_id)] as SPrev
+    [pipeline_multihorizonte_service] as SPipe
+    [atributos_multihorizonte_service] as SAtr
+    [divisao_multihorizonte_service] as SDiv
+    [validacao_multihorizonte_service] as SDob
+    [preprocessamento_service] as SPre
+    [automl_service (criar_modelo)] as SAutoml
+    [registro_previsoes_service] as SReg
+    [atualizacao_historico_service] as SHist
+    [explicabilidade_service «legado»] as SExpl
+  }
+}
+
+package "dados/scripts" {
+  [template.py (validar_template)] as Template
+}
+
+package "Bibliotecas" {
+  [FLAML tune] as FLAML
+  [LightGBM / XGBoost] as GBM
+  [SHAP TreeExplainer] as SHAP
+  [pandas / scikit-learn / joblib] as PyData
+}
+
+database "backend/execucoes/<id>/\n(dataset.csv, validacao.json,\nstatus_multihorizonte.json,\nmultihorizonte/*.joblib|json|csv,\nprevisoes_registradas/,\navaliacoes_semanais/,\nhistorico_atualizado.csv)" as Disco
+
+UI --> ApiTs
+ApiTs --> Main : HTTP/JSON\n(proxy Vite /api -> :8000)
+Main --> RDatasets
+Main --> RExec
+Main --> RTreinoSem
+Main --> RPrevSem
+Main --> RHist
+Main --> RPrevAuto
+Main --> RTreino
+Main --> RAval
+Main --> RPrev
+
+RDatasets --> SValid
+RDatasets --> SExec
+SValid --> Template
+RTreinoSem --> STreino
+RTreinoSem --> SPipe
+SPipe --> SAtr
+SPipe --> SDiv
+SPipe --> SDob
+SPipe --> SPre
+SPipe --> SAutoml
+SPipe --> FLAML
+SAutoml --> GBM
+RPrevSem --> STreino
+RPrevSem --> SAtr
+RPrevSem --> SPre
+RPrevSem --> SReg
+RPrevSem --> SHist : ler_historico
+RPrevSem --> SHAP
+RHist --> SHist
+SHist --> Template
+SHist --> SReg
+STreino --> SPrev
+RPrev --> SPrev
+RPrev --> SExpl
+SExpl --> SHAP
+
+SExec --> Disco
+STreino --> Disco
+SPipe --> Disco
+SReg --> Disco
+SHist --> Disco
+SPipe ..> PyData
+@enduml

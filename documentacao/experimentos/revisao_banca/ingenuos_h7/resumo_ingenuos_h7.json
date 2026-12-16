@@ -1,0 +1,37 @@
+{
+  "tipo": "REVISAO_BANCA_INGENUOS_H7",
+  "pares": 9682,
+  "ingenuo_t7": {
+    "quantidade": 9682,
+    "rmse": 3135.726271988727,
+    "mae": 2284.2224746953107,
+    "r2": 0.12023054004578804,
+    "rmspe": 0.4367574016434811
+  },
+  "ingenuo_t14": {
+    "quantidade": 9682,
+    "rmse": 2103.4207616001395,
+    "mae": 1314.3163602561453,
+    "r2": 0.6041370058569957,
+    "rmspe": 0.2922472720364763
+  },
+  "regra": "Open=0 -> 0; t-7 = venda na origem; t-14 = venda em alvo-14 (origem-7).",
+  "ambiente": {
+    "git_commit": "943f695a804ce17005ef68043017e80591983036",
+    "git_arvore_modificada": true,
+    "python": "3.12.3",
+    "versoes": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4",
+      "lightgbm": "4.7.0",
+      "flaml": "2.7.0",
+      "statsmodels": "0.15.0",
+      "pmdarima": "2.1.1",
+      "scipy": "1.18.1",
+      "shap": "0.54.1"
+    },
+    "gerado_em_utc": "2026-12-09T19:15:21.205813+00:00"
+  }
+}

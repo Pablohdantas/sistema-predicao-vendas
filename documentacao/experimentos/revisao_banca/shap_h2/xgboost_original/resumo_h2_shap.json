@@ -1,0 +1,106 @@
+{
+  "tipo": "REVISAO_BANCA_H2_SHAP",
+  "nome": "xgboost_original",
+  "modelo": "dados/processados/experimentos/cientifico_h7_flaml",
+  "algoritmo": "xgboost",
+  "configuracao": {
+    "n_estimators": 161,
+    "learning_rate": 0.05262282448340482,
+    "max_depth": 6,
+    "subsample": 0.8695801189315693,
+    "colsample_bytree": 0.9003404529315219
+  },
+  "atributos": 23,
+  "pares": 9682,
+  "max_divergencia_previsoes_gravadas": 0.0009375000008731149,
+  "subamostras_disjuntas": {
+    "k": 10,
+    "tamanhos": [
+      1022,
+      979,
+      964,
+      960,
+      960,
+      960,
+      960,
+      959,
+      959,
+      959
+    ],
+    "semente": 42,
+    "esquema": "embaralhamento por loja + np.array_split (partição)",
+    "pares": 45,
+    "spearman_medio": 0.9960035133948179,
+    "spearman_min": 0.9901185770750988,
+    "kendall_medio": 0.9725955181651645,
+    "kendall_min": 0.9446640610694885,
+    "top5_sobreposicao_media": 0.8933333333333334,
+    "top10_sobreposicao_media": 1.0,
+    "atende_limiar_0_8": true
+  },
+  "retreinamentos": {
+    "sementes": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "conjunto_avaliacao": "todos os 9682 pares",
+    "pares": 45,
+    "spearman_medio": 0.9933684672815107,
+    "spearman_min": 0.9822134387351777,
+    "kendall_medio": 0.9615283317036099,
+    "kendall_min": 0.9288537502288818,
+    "top5_sobreposicao_media": 0.9600000000000001,
+    "top10_sobreposicao_media": 1.0,
+    "atende_limiar_0_8": true,
+    "rmse_teste_63_medio": 936.0193235368313,
+    "rmse_teste_63_dp": 4.616874249100379,
+    "rmse_teste_63_min": 929.9341269832918,
+    "rmse_teste_63_max": 943.0876210268755
+  },
+  "permutacao": {
+    "observacoes": 2016,
+    "repeticoes": 3,
+    "spearman_shap_permutacao": 0.8458498023715416,
+    "atende_limiar_0_7": true
+  },
+  "top10_shap": [
+    "promocao",
+    "lag_14",
+    "media_movel_28",
+    "lag_28",
+    "lag_7",
+    "dia_mes",
+    "lag_21",
+    "dia_semana",
+    "media_movel_7",
+    "semana_ano"
+  ],
+  "h2_atende": true,
+  "tempo_total_segundos": 73.4,
+  "ambiente": {
+    "git_commit": "943f695a804ce17005ef68043017e80591983036",
+    "git_arvore_modificada": true,
+    "python": "3.12.3",
+    "versoes": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4",
+      "lightgbm": "4.7.0",
+      "flaml": "2.7.0",
+      "statsmodels": "0.15.0",
+      "pmdarima": "2.1.1",
+      "scipy": "1.18.1",
+      "shap": "0.54.1"
+    },
+    "gerado_em_utc": "2026-12-09T19:22:39.301656+00:00"
+  }
+}

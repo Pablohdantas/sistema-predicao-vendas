@@ -1,0 +1,37 @@
+@startuml sequencia_upload_previsao_shap
+' Visão simplificada: envio do CSV -> treino -> previsão semanal -> explicação SHAP.
+skinparam defaultFontSize 16
+skinparam dpi 300
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+hide footbox
+autonumber
+
+actor "Usuário" as U
+participant "Interface web" as I
+participant "API" as A
+participant "Treinamento em\nsegundo plano" as T
+database "Arquivos da\nexecução" as F
+
+U -> I : enviar CSV
+I -> A : enviar CSV
+A -> A : validar
+A -> F : criar execução
+A --> I : execução criada (200)
+I -> A : iniciar treinamento
+A -> T : iniciar treino
+A --> I : 202 (treino iniciado)
+
+par
+  loop a cada poucos segundos
+    I -> A : consultar estado
+  end
+else
+  T -> F : salvar modelo e estado concluído
+end
+
+I -> A : pedir previsão semanal
+A --> I : previsão dos 7 dias
+I -> A : pedir explicação SHAP de um dia
+A --> I : contribuições das variáveis
+@enduml

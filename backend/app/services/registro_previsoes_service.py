@@ -71,11 +71,15 @@ def registrar_previsao(execucao_id: str, previsao: dict) -> dict:
             raise ValueError("Data prevista incompatível com o horizonte.")
         if not math.isfinite(valor) or valor < 0:
             raise ValueError("Previsões não finitas ou negativas.")
-        normalizados.append({
+        normalizado = {
             "horizonte_dias": horizonte,
             "data_prevista": data,
             "vendas_previstas": valor,
-        })
+        }
+        # Marca de fechamento habitual (calendario_funcionamento_service), quando houver.
+        if "fechado_previsto" in item:
+            normalizado["fechado_previsto"] = bool(item["fechado_previsto"])
+        normalizados.append(normalizado)
 
     existente = consultar_previsao_registrada(execucao_id, loja_id, origem)
     if existente is not None:

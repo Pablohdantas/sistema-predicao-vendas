@@ -1272,16 +1272,10 @@ function App() {
   }}
 />
 
-        <footer className="page-footer">
-          Sistema de Predição de Vendas ·
-          AutoML + XAI · Protótipo acadêmico
-
-          {treinamentoSemanalConcluido &&
-            ' · Modelo semanal disponível'}
-        </footer>
       </main>
     </div>
   )
 }
 
 export default App
+  

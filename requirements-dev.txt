@@ -1,0 +1,4 @@
+# Dependências apenas para desenvolvimento/testes (não instaladas automaticamente).
+# Os testes também rodam sem pytest: .venv/bin/python -m unittest discover -s tests
+-r requirements.txt
+pytest>=8

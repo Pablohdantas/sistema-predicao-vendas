@@ -1,0 +1,324 @@
+{
+  "tipo": "REVISAO_BANCA_AVALIACAO_APLICACAO",
+  "execucao_id": "61a27b64ba3b4a849baf57d2ea8f7385",
+  "lojas": [
+    {
+      "loja_id": 339,
+      "tipo_loja": "a",
+      "sortimento": "c",
+      "registros": 754,
+      "venda_media": 5147.255968169761,
+      "inicio": "2013-01-02",
+      "fim": "2015-07-31"
+    },
+    {
+      "loja_id": 502,
+      "tipo_loja": "a",
+      "sortimento": "a",
+      "registros": 774,
+      "venda_media": 10823.524547803618,
+      "inicio": "2013-01-02",
+      "fim": "2015-07-31"
+    },
+    {
+      "loja_id": 810,
+      "tipo_loja": "d",
+      "sortimento": "c",
+      "registros": 779,
+      "venda_media": 5930.421052631579,
+      "inicio": "2013-01-02",
+      "fim": "2015-07-31"
+    },
+    {
+      "loja_id": 1006,
+      "tipo_loja": "c",
+      "sortimento": "c",
+      "registros": 780,
+      "venda_media": 6371.961538461538,
+      "inicio": "2013-01-02",
+      "fim": "2015-07-31"
+    },
+    {
+      "loja_id": 1081,
+      "tipo_loja": "b",
+      "sortimento": "a",
+      "registros": 757,
+      "venda_media": 5924.919418758256,
+      "inicio": "2013-07-05",
+      "fim": "2015-07-31"
+    }
+  ],
+  "registros": 3844,
+  "configuracao_automl": {
+    "tentativas": 3,
+    "tempo_por_algoritmo_s": 30,
+    "origem": "padrões do frontend (Treinamento.tsx)"
+  },
+  "algoritmo_vencedor": "lgbm",
+  "configuracao_vencedora": {
+    "n_estimators": 121,
+    "learning_rate": 0.05144133667805417,
+    "max_depth": 5,
+    "subsample": 0.9309999490458744,
+    "colsample_bytree": 0.8816135452635551,
+    "num_leaves": 40
+  },
+  "divisao_externa": {
+    "tipo": "multihorizonte",
+    "horizontes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "data_corte": "2015-01-30",
+    "proporcao_treino": 0.8,
+    "linhas_treino": 18320,
+    "linhas_teste": 4665,
+    "dias_distintos": 909,
+    "primeira_origem_teste": "2015-01-30",
+    "primeira_data_teste": "2015-01-31",
+    "observacoes_teste_por_horizonte": {
+      "1": 664,
+      "2": 659,
+      "3": 661,
+      "4": 652,
+      "5": 648,
+      "6": 647,
+      "7": 734
+    }
+  },
+  "avaliacao_externa_relatorio_app": {
+    "rmse": 1082.1796888416327,
+    "mae": 822.3705090073053,
+    "quantidade": 4665
+  },
+  "pares_sem_historico_t7_descartados": 0,
+  "agregado_mesmos_pares": {
+    "app": {
+      "quantidade": 4665,
+      "rmse": 1082.1796888416327,
+      "mae": 822.3705090073053,
+      "r2": 0.8172858591027585,
+      "rmspe": 0.19391548576249
+    },
+    "ingenuo_t7": {
+      "quantidade": 4665,
+      "rmse": 2719.254114047293,
+      "mae": 2013.5747052518757,
+      "r2": -0.15364713469084434,
+      "rmspe": 0.3732646744450034
+    }
+  },
+  "por_horizonte": [
+    {
+      "horizonte": 1,
+      "pares": 664,
+      "rmse_app": 969.8346534268615,
+      "mae_app": 735.71467145945,
+      "r2_app": 0.8336640760157978,
+      "rmse_ingenuo_t7": 2427.9816094408816,
+      "mae_ingenuo_t7": 1795.9668674698796,
+      "reducao_rmse_pct": 60.05593083342191,
+      "origens": 182,
+      "origens_consecutivas": true,
+      "media_diferencial": 4399037.054788402,
+      "variancia_usada": "retangular_lag_0",
+      "estatistica_hln_t": 7.495012628466701,
+      "p_unilateral": 1.4224364600633522e-12,
+      "p_bilateral": 2.8448729201267044e-12,
+      "p_holm": 5.689745840253409e-12,
+      "rejeita_h0_holm": true
+    },
+    {
+      "horizonte": 2,
+      "pares": 659,
+      "rmse_app": 1082.0216620101894,
+      "mae_app": 815.4436145280997,
+      "r2_app": 0.8125033859973579,
+      "rmse_ingenuo_t7": 2743.298335712932,
+      "mae_ingenuo_t7": 1991.1790591805766,
+      "reducao_rmse_pct": 60.55763793809206,
+      "origens": 181,
+      "origens_consecutivas": true,
+      "media_diferencial": 5152181.016066977,
+      "variancia_usada": "retangular_lag_1",
+      "estatistica_hln_t": 5.993860472064937,
+      "p_unilateral": 5.468866840435464e-09,
+      "p_bilateral": 1.0937733680870928e-08,
+      "p_holm": 5.468866840435464e-09,
+      "rejeita_h0_holm": true
+    },
+    {
+      "horizonte": 3,
+      "pares": 661,
+      "rmse_app": 1090.8352124530359,
+      "mae_app": 825.7328317885803,
+      "r2_app": 0.8200527089269196,
+      "rmse_ingenuo_t7": 2881.8329585890797,
+      "mae_ingenuo_t7": 2090.9258698941,
+      "reducao_rmse_pct": 62.14786810589121,
+      "origens": 180,
+      "origens_consecutivas": true,
+      "media_diferencial": 5617052.77698724,
+      "variancia_usada": "retangular_lag_2",
+      "estatistica_hln_t": 6.603019203348822,
+      "p_unilateral": 2.2152025725893482e-10,
+      "p_bilateral": 4.4304051451786963e-10,
+      "p_holm": 4.4304051451786963e-10,
+      "rejeita_h0_holm": true
+    },
+    {
+      "horizonte": 4,
+      "pares": 652,
+      "rmse_app": 1089.4574800952187,
+      "mae_app": 821.0426364926985,
+      "r2_app": 0.8163241128498935,
+      "rmse_ingenuo_t7": 2721.18752411719,
+      "mae_ingenuo_t7": 1995.0230061349694,
+      "reducao_rmse_pct": 59.963895525771925,
+      "origens": 179,
+      "origens_consecutivas": true,
+      "media_diferencial": 4964342.870728816,
+      "variancia_usada": "retangular_lag_3",
+      "estatistica_hln_t": 6.893897048092531,
+      "p_unilateral": 4.5448828273153925e-11,
+      "p_bilateral": 9.089765654630785e-11,
+      "p_holm": 1.363464848194618e-10,
+      "rejeita_h0_holm": true
+    },
+    {
+      "horizonte": 5,
+      "pares": 648,
+      "rmse_app": 1112.8268944653855,
+      "mae_app": 845.4105327896752,
+      "r2_app": 0.8143486131486432,
+      "rmse_ingenuo_t7": 2836.7044076894827,
+      "mae_ingenuo_t7": 2108.8564814814813,
+      "reducao_rmse_pct": 60.770431651291034,
+      "origens": 178,
+      "origens_consecutivas": true,
+      "media_diferencial": 5296967.346533143,
+      "variancia_usada": "retangular_lag_4",
+      "estatistica_hln_t": 8.17859840689194,
+      "p_unilateral": 2.6920016620713364e-14,
+      "p_bilateral": 5.384003324142673e-14,
+      "p_holm": 1.3460008310356683e-13,
+      "rejeita_h0_holm": true
+    },
+    {
+      "horizonte": 6,
+      "pares": 647,
+      "rmse_app": 1107.8025719724892,
+      "mae_app": 860.0155173828388,
+      "r2_app": 0.8205960398279415,
+      "rmse_ingenuo_t7": 2955.2166397650712,
+      "mae_ingenuo_t7": 2222.503863987635,
+      "reducao_rmse_pct": 62.51365950414534,
+      "origens": 177,
+      "origens_consecutivas": true,
+      "media_diferencial": 5671406.188784152,
+      "variancia_usada": "retangular_lag_5",
+      "estatistica_hln_t": 9.920841806567724,
+      "p_unilateral": 5.248494945265427e-19,
+      "p_bilateral": 1.0496989890530855e-18,
+      "p_holm": 3.1490969671592564e-18,
+      "rejeita_h0_holm": true
+    },
+    {
+      "horizonte": 7,
+      "pares": 734,
+      "rmse_app": 1113.6154999213063,
+      "mae_app": 851.6093663434457,
+      "r2_app": 0.8051926214955754,
+      "rmse_ingenuo_t7": 2459.0533371022875,
+      "mae_ingenuo_t7": 1909.074931880109,
+      "reducao_rmse_pct": 54.71365004089035,
+      "origens": 176,
+      "origens_consecutivas": true,
+      "media_diferencial": 4302154.870899709,
+      "variancia_usada": "retangular_lag_6",
+      "estatistica_hln_t": 20.264190793743694,
+      "p_unilateral": 4.499075904802754e-48,
+      "p_bilateral": 8.998151809605508e-48,
+      "p_holm": 3.1493531333619277e-47,
+      "rejeita_h0_holm": true
+    }
+  ],
+  "tempos_segundos": {
+    "upload_primeira_chamada": 0.09086051899976155,
+    "treino_ate_concluido": 9.341869283000051,
+    "tempo_total_relatorio_pipeline": 9.24,
+    "previsao_semanal_primeira_chamada": 0.03173744400010037,
+    "explicacao_shap_primeira_chamada": 0.08071313200161967
+  },
+  "tempo_resposta_20_repeticoes": {
+    "GET /health": {
+      "repeticoes": 20,
+      "mediana_ms": 2.0890175001113676,
+      "p95_ms": 2.7374637489629094,
+      "min_ms": 1.8018920000031358,
+      "max_ms": 2.929434998804936,
+      "status": 200
+    },
+    "GET /treinamentos-semanais/{id} (status)": {
+      "repeticoes": 20,
+      "mediana_ms": 2.726594500018109,
+      "p95_ms": 3.0917289990611607,
+      "min_ms": 2.3463669986085733,
+      "max_ms": 3.2369079999625683,
+      "status": 200
+    },
+    "POST .../lojas/{loja}/semanal (previsão)": {
+      "repeticoes": 20,
+      "mediana_ms": 21.16514750105125,
+      "p95_ms": 23.01689194946448,
+      "min_ms": 20.14384200083441,
+      "max_ms": 23.691942000368726,
+      "status": 200
+    },
+    "POST .../semanal/explicacao/{dia} (SHAP)": {
+      "repeticoes": 20,
+      "mediana_ms": 24.104580499624717,
+      "p95_ms": 28.73302134948972,
+      "min_ms": 21.442219000164187,
+      "max_ms": 34.78792900023109,
+      "status": 200
+    },
+    "POST /datasets/upload (5 lojas, 3844 linhas)": {
+      "repeticoes": 20,
+      "mediana_ms": 16.916507000132697,
+      "p95_ms": 18.233313849759732,
+      "min_ms": 16.22202299950004,
+      "max_ms": 25.574416999006644,
+      "status": 200
+    }
+  },
+  "notas": [
+    "Medições em processo (TestClient), sem rede/uvicorn; refletem o custo do código da API.",
+    "Previsões semanais repetidas devolvem o registro imutável da mesma origem, mas o modelo é executado a cada chamada (preparar_previsoes).",
+    "Explicação: dia sorteado de 1 a 7 a cada repetição; o explicador SHAP fica em cache após a 1ª chamada.",
+    "Máquina: 16 núcleos lógicos."
+  ],
+  "ambiente": {
+    "git_commit": "5de20e8b5dba6dad31689ad425014e902406f386",
+    "git_arvore_modificada": true,
+    "python": "3.12.3",
+    "versoes": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4",
+      "lightgbm": "4.7.0",
+      "flaml": "2.7.0",
+      "statsmodels": "0.15.0",
+      "pmdarima": "2.1.1",
+      "scipy": "1.18.1",
+      "shap": "0.54.1"
+    },
+    "gerado_em_utc": "2026-12-09T19:32:48.327762+00:00"
+  }
+}

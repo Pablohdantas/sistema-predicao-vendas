@@ -1,0 +1,323 @@
+{
+  "tipo": "REVISAO_BANCA_H7",
+  "variante": "busca",
+  "atributos": "sem_indicadores",
+  "atributos_numericos": [
+    "distancia_concorrente",
+    "dia_semana",
+    "dia_mes",
+    "mes",
+    "semana_ano",
+    "lag_7",
+    "lag_14",
+    "lag_21",
+    "lag_28",
+    "media_movel_7",
+    "media_movel_28"
+  ],
+  "atributos_removidos": [
+    "promocao",
+    "feriado",
+    "feriado_escolar",
+    "promocao_continua",
+    "mes_renovacao_promocao"
+  ],
+  "colunas_modelo": [
+    "distancia_concorrente",
+    "dia_semana",
+    "dia_mes",
+    "mes",
+    "semana_ano",
+    "lag_7",
+    "lag_14",
+    "lag_21",
+    "lag_28",
+    "media_movel_7",
+    "media_movel_28",
+    "tipo_loja_a",
+    "tipo_loja_b",
+    "tipo_loja_c",
+    "tipo_loja_d",
+    "sortimento_a",
+    "sortimento_b",
+    "sortimento_c"
+  ],
+  "corte": "2015-01-23",
+  "horizonte": 7,
+  "otimizacao": {
+    "biblioteca": "flaml.tune",
+    "algoritmos": [
+      "lightgbm",
+      "xgboost",
+      "random_forest"
+    ],
+    "tentativas_por_algoritmo": 50,
+    "teto_tempo_segundos_por_algoritmo": 21600,
+    "lightgbm_subsample_freq": 1,
+    "semente": 42,
+    "threads": 8
+  },
+  "resultados_validacao": [
+    {
+      "algoritmo": "lightgbm",
+      "melhor": {
+        "numero": 45,
+        "configuracao": {
+          "n_estimators": 433,
+          "learning_rate": 0.04989661078163063,
+          "max_depth": 7,
+          "subsample": 0.8794721103491203,
+          "colsample_bytree": 0.8914520939828984,
+          "reg_lambda": 0.48180268893701794,
+          "num_leaves": 53,
+          "min_child_samples": 27
+        },
+        "rmse": 1698.0149402505342,
+        "mae": 1284.0058575740704,
+        "quantidade": 89823,
+        "dobras": [
+          {
+            "dobra": 1,
+            "quantidade": 22394,
+            "rmse": 1345.2486971463197,
+            "mae": 998.189268789733,
+            "r2": 0.7611252246417752,
+            "rmspe": 0.21088002077440285
+          },
+          {
+            "dobra": 2,
+            "quantidade": 22037,
+            "rmse": 1698.5124231964612,
+            "mae": 1316.1482009303093,
+            "r2": 0.693597623088134,
+            "rmspe": 0.8292054629764144
+          },
+          {
+            "dobra": 3,
+            "quantidade": 20681,
+            "rmse": 1613.3710947505144,
+            "mae": 1231.4789100043035,
+            "r2": 0.8369853982640656,
+            "rmspe": 0.20912553507357431
+          },
+          {
+            "dobra": 4,
+            "quantidade": 24711,
+            "rmse": 2022.1831847404085,
+            "mae": 1558.3195507222786,
+            "r2": 0.5103194840099474,
+            "rmspe": 0.31226725450112064
+          }
+        ],
+        "tempo_segundos": 16.63
+      },
+      "tentativas_executadas": 50,
+      "tentativas_falhas": 0
+    },
+    {
+      "algoritmo": "xgboost",
+      "melhor": {
+        "numero": 44,
+        "configuracao": {
+          "n_estimators": 291,
+          "learning_rate": 0.09369107870043093,
+          "max_depth": 6,
+          "subsample": 0.9129896762043068,
+          "colsample_bytree": 0.9221591771324309,
+          "reg_lambda": 10.0,
+          "min_child_weight": 2.9353283014852267
+        },
+        "rmse": 1678.9741068762453,
+        "mae": 1269.3357957281264,
+        "quantidade": 89823,
+        "dobras": [
+          {
+            "dobra": 1,
+            "quantidade": 22394,
+            "rmse": 1321.1321145170057,
+            "mae": 978.7326345032343,
+            "r2": 0.769613179752862,
+            "rmspe": 0.2043418664833121
+          },
+          {
+            "dobra": 2,
+            "quantidade": 22037,
+            "rmse": 1716.3933408536868,
+            "mae": 1340.154442227135,
+            "r2": 0.687112425665634,
+            "rmspe": 0.8264305908705122
+          },
+          {
+            "dobra": 3,
+            "quantidade": 20681,
+            "rmse": 1568.8828822697799,
+            "mae": 1187.5730173717725,
+            "r2": 0.845851603044192,
+            "rmspe": 0.19882234676394336
+          },
+          {
+            "dobra": 4,
+            "quantidade": 24711,
+            "rmse": 1994.4424149388053,
+            "mae": 1537.9640462545858,
+            "r2": 0.5236624289845591,
+            "rmspe": 0.3204922451578722
+          }
+        ],
+        "tempo_segundos": 21.21
+      },
+      "tentativas_executadas": 50,
+      "tentativas_falhas": 0
+    },
+    {
+      "algoritmo": "random_forest",
+      "melhor": {
+        "numero": 26,
+        "configuracao": {
+          "n_estimators": 109,
+          "max_depth": 18,
+          "min_samples_leaf": 11,
+          "max_features": 0.3187038299150931,
+          "max_samples": 0.1823954111944618
+        },
+        "rmse": 1737.9708451081872,
+        "mae": 1316.7091549697632,
+        "quantidade": 89823,
+        "dobras": [
+          {
+            "dobra": 1,
+            "quantidade": 22394,
+            "rmse": 1466.9529249096422,
+            "mae": 1083.8482459791512,
+            "r2": 0.7159482389103157,
+            "rmspe": 0.22480345024143567
+          },
+          {
+            "dobra": 2,
+            "quantidade": 22037,
+            "rmse": 1532.902031183633,
+            "mae": 1210.0870576062975,
+            "r2": 0.7504351173058896,
+            "rmspe": 0.8322484934563291
+          },
+          {
+            "dobra": 3,
+            "quantidade": 20681,
+            "rmse": 1978.1896346750723,
+            "mae": 1485.3473610322353,
+            "r2": 0.7549279365520917,
+            "rmspe": 0.2552162564078836
+          },
+          {
+            "dobra": 4,
+            "quantidade": 24711,
+            "rmse": 1912.7875611153381,
+            "mae": 1481.6847373402243,
+            "r2": 0.561867658629057,
+            "rmspe": 0.3331637579534108
+          }
+        ],
+        "tempo_segundos": 28.87
+      },
+      "tentativas_executadas": 50,
+      "tentativas_falhas": 0
+    }
+  ],
+  "vencedor": {
+    "algoritmo": "xgboost",
+    "configuracao": {
+      "n_estimators": 291,
+      "learning_rate": 0.09369107870043093,
+      "max_depth": 6,
+      "subsample": 0.9129896762043068,
+      "colsample_bytree": 0.9221591771324309,
+      "reg_lambda": 10.0,
+      "min_child_weight": 2.9353283014852267
+    },
+    "rmse_validacao": 1678.9741068762453
+  },
+  "teste_todas_lojas": {
+    "quantidade": 169494,
+    "rmse": 1077.6446377541629,
+    "mae": 753.519429867917,
+    "r2": 0.8762642155288511,
+    "rmspe": 0.1733366033750377
+  },
+  "teste_63_lojas": {
+    "quantidade": 9682,
+    "rmse": 1056.80220467596,
+    "mae": 768.9880057533672,
+    "r2": 0.9000736523907611,
+    "rmspe": 0.16320572911870881
+  },
+  "teste_63_lojas_por_subgrupo": {
+    "promocao=0": {
+      "quantidade": 5370,
+      "rmse": 960.1108323875663,
+      "mae": 700.695660320829,
+      "r2": 0.8826410647841274,
+      "rmspe": 0.1777477187536611
+    },
+    "promocao=1": {
+      "quantidade": 4312,
+      "rmse": 1166.061308375556,
+      "mae": 854.0366826950951,
+      "r2": 0.8863604300712669,
+      "rmspe": 0.14304345522156411
+    },
+    "feriado=0": {
+      "quantidade": 9653,
+      "rmse": 1054.8316337038186,
+      "mae": 767.3034069946883,
+      "r2": 0.9003969234937671,
+      "rmspe": 0.1630417181834399
+    },
+    "feriado=1": {
+      "quantidade": 29,
+      "rmse": 1581.7431393058948,
+      "mae": 1329.7270339439656,
+      "r2": 0.7651921353646672,
+      "rmspe": 0.210824436882631
+    },
+    "feriado_escolar=0": {
+      "quantidade": 8007,
+      "rmse": 1012.5350574223098,
+      "mae": 742.129457235783,
+      "r2": 0.9056001837218056,
+      "rmspe": 0.16450640001989625
+    },
+    "feriado_escolar=1": {
+      "quantidade": 1675,
+      "rmse": 1246.8856106601763,
+      "mae": 897.3798851445896,
+      "r2": 0.8727446626986085,
+      "rmspe": 0.15683918090406482
+    }
+  },
+  "xgboost_original_63_lojas": {
+    "quantidade": 9682,
+    "rmse": 938.1865451873268,
+    "mae": 666.5195352096675,
+    "r2": 0.921246295226774,
+    "rmspe": 0.14474376931682498
+  },
+  "tempo_total_segundos": 3009.93,
+  "ambiente": {
+    "git_commit": "943f695a804ce17005ef68043017e80591983036",
+    "git_arvore_modificada": true,
+    "python": "3.12.3",
+    "versoes": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "xgboost": "2.1.4",
+      "lightgbm": "4.7.0",
+      "flaml": "2.7.0",
+      "statsmodels": "0.15.0",
+      "pmdarima": "2.1.1",
+      "scipy": "1.18.1",
+      "shap": "0.54.1"
+    },
+    "gerado_em_utc": "2026-12-09T16:43:02.595867+00:00"
+  }
+}

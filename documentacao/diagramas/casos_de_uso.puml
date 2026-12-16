@@ -1,0 +1,47 @@
+@startuml casos_de_uso
+' Casos de uso da aplicação, a partir das rotas usadas pelo frontend (frontend/src/AppRotas.tsx)
+' e dos routers registrados em backend/app/main.py.
+left to right direction
+skinparam packageStyle rectangle
+skinparam defaultFontSize 16
+skinparam dpi 300
+skinparam shadowing false
+skinparam nodesep 12
+skinparam ranksep 40
+actor "Gestor / analista\nde vendas" as Gestor
+
+rectangle "Sistema de Predição de Vendas" {
+  usecase "UC1 Enviar histórico CSV" as UC1
+  usecase "UC1.1 Validar template\n(colunas, datas, vendas,\nbinárias, duplicatas, frequência)" as UC11
+  usecase "UC2 Listar execuções" as UC2
+  usecase "UC3 Iniciar AutoML semanal" as UC3
+  usecase "UC3.1 Otimizar LightGBM e XGBoost\n(FLAML + validação temporal)" as UC31
+  usecase "UC3.2 Avaliar no teste externo\n(RMSE/MAE por horizonte\nde 1 a 7 dias)" as UC32
+  usecase "UC4 Acompanhar status do treino" as UC4
+  usecase "UC5 Consultar lojas" as UC5
+  usecase "UC6 Prever os próximos 7 dias" as UC6
+  usecase "UC6.1 Registrar previsão imutável\npor origem" as UC61
+  usecase "UC7 Explicar previsão de um dia\n(SHAP)" as UC7
+  usecase "UC8 Informar vendas reais da semana" as UC8
+  usecase "UC8.1 Avaliar previsão x real\ne gerar próxima semana" as UC81
+}
+
+Gestor --> UC1
+Gestor --> UC2
+Gestor --> UC3
+Gestor --> UC4
+Gestor --> UC5
+Gestor --> UC6
+Gestor --> UC7
+Gestor --> UC8
+UC1 ..> UC11 : <<include>>
+UC3 ..> UC31 : <<include>>
+UC3 ..> UC32 : <<include>>
+UC6 ..> UC61 : <<include>>
+UC8 ..> UC81 : <<include>>
+UC7 .[norank].> UC6 : <<extend>>
+note top of UC81
+  Sem retreinamento: o modelo
+  operacional é reaproveitado.
+end note
+@enduml
